@@ -1,0 +1,41 @@
+CREATE TABLE table_name(
+	variable_name FORMAT() NOT NULL
+Ex.	id INT(11) UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+	username VARCHAR(30) NOT NULL UNIQUE,
+	password VARCHAR(250) NOT NULL,
+	email VARCHAR(250) NOT NULL UNIQUE,
+	day DATETIME NOT NULL DAFAULT CURRENT TIMESTAMP
+);
+
+INSERT/UPDATE:
+
+INSERT INTO table_name(value1, value2, value3, ...) VALUES (number/"string", 2342/"adasd", 324/"ds");
+
+UPDATE table_name SET varible = "value"/number, another_variable = "value"/number WHERE variable = old number/"value" AND (optional) another_variable = something;
+
+DELETE FROM table_name WHERE variable = "something"/number; (Deletes the entire row!)
+
+SELECT variable_name, variable2 FROM table_name WHERE variable = "value"/number;
+or
+SELECT * FROM table_name WHERE variable = ""/number;
+* = select everything
+
+SELECT * (or table_name/another_table.variable) FROM table_name INNER JOIN another_table WHERE table_name.variable = another_table.same_variable; (connected variables, outputs all info from 2 tables)
+
+Inserting into a connected table:
+
+INSERT INTO table_name(var1, var2, var3(one var has to be connected)) VALUES ("value1", "value2", matching value from another table);
+
+VARIABLES:
+INT(11) SIGNED - including negative numbers/ UNSIGNED - without negative numbers (automatically UNSIGNED); maximum 11 digits +/- 2147483647 max numbers
+BIGINT - larger numbers
+FLOAT - numbers with decimals
+VARCHAR(250 max characters) - for passwords, logos, etc.
+TEXT(limitation) - larger texts
+DATE - day/month/year, DEFAULT CURRENT_DATE
+DATETIME - day/month/year, DEFAULT CURRENT_TIMESTAMP
+
+PROPERTIES:
+AUTO_INCREMENT - automatically creates number
+PRIMARY KEY (variable_name) - property for A primary unique value that can't repeat (id)
+UNIQUE - property can be used multiple times, unique variable
